@@ -50,7 +50,7 @@ jobs:
       PR: ${{ github.event.issue.number }}
       COMMENTER: ${{ github.event.comment.user.login }}
       COMMENT_ID: ${{ github.event.comment.id }}
-      TEAM: llvm-write  # TEST-ONLY
+      TEAM: llvm-gatekeepers
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Acknowledge comment
@@ -128,7 +128,6 @@ jobs:
           gh pr comment "$PR" -R "$REPO" \
             --body "Merging into \`$BASE\` with a merge commit, requested by @$COMMENTER. Log: $RUN_URL"
 
-          sleep 60  # TEST-ONLY T14
           # --merge: always create a merge commit, keeping all PR commits as-is.
           if ! gh pr merge "$PR" -R "$REPO" --merge --admin \
                  --match-head-commit "$HEAD_SHA" \

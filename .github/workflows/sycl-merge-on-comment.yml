@@ -30,10 +30,6 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.issue.number }}
-  cancel-in-progress: false
-
 jobs:
   merge:
     if: >-
@@ -42,6 +38,11 @@ jobs:
       endsWith(github.event.comment.body, '/merge')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Job-level (not workflow-level) so that skipped runs, triggered by any
+    # other comment on the PR, don't join the group and cancel a queued /merge.
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event.issue.number }}
+      cancel-in-progress: false
     env:
       GH_TOKEN: ${{ secrets.SYCL_MERGE_BOT_TOKEN }}
       REPO: ${{ github.repository }}

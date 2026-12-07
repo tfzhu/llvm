@@ -105,8 +105,9 @@ jobs:
           [[ "$mergeable" == "MERGEABLE" ]] || fail "PR is not mergeable (mergeable=$mergeable). Please resolve conflicts first."
 
           # Required checks (both commit statuses and check runs) must have passed.
-          out=$(gh pr checks "$PR" -R "$REPO" --required 2>&1)
-          rc=$?
+          # Actions runs bash with -e; capture the exit code without aborting.
+          rc=0
+          out=$(gh pr checks "$PR" -R "$REPO" --required 2>&1) || rc=$?
           echo "$out"
           if [[ $rc -ne 0 ]] && ! grep -q "no required checks reported" <<< "$out"; then
             fail "Not all required checks have passed. Please examine the CI check status before merging."

@@ -128,6 +128,7 @@ jobs:
           gh pr comment "$PR" -R "$REPO" \
             --body "Merging into \`$BASE\` with a merge commit, requested by @$COMMENTER. Log: $RUN_URL"
 
+          sleep 60  # TEST-ONLY T14
           # --merge: always create a merge commit, keeping all PR commits as-is.
           if ! gh pr merge "$PR" -R "$REPO" --merge --admin \
                  --match-head-commit "$HEAD_SHA" \

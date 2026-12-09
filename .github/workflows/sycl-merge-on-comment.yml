@@ -267,6 +267,7 @@ jobs:
             msg+=$'\n\n'"Ignoring checks that are not green (\`--ignore-checks\`):"$'\n'"$IGNORED"
           fi
           gh pr comment "$PR" -R "$REPO" --body "$msg" || true
+          sleep 60  # TEST-ONLY
 
           # Re-read the base, title and body right before merging. GitHub's merge
           # API cannot pin the base branch the way --match-head-commit pins the

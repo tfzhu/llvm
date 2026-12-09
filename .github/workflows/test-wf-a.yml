@@ -1,0 +1,14 @@
+name: test-wf-a
+on: pull_request
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: test-merge
+      - name: Fail on first attempt if FAIL_A exists
+        env:
+          ATTEMPT: ${{ github.run_attempt }}
+        run: 'if test -e test-merge/FAIL_A && [ "$ATTEMPT" = 1 ]; then exit 1; fi'

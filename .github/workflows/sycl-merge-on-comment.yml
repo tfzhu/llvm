@@ -74,7 +74,7 @@ jobs:
       PR: ${{ github.event.issue.number }}
       COMMENTER: ${{ github.event.comment.user.login }}
       COMMENT_ID: ${{ github.event.comment.id }}
-      TEAM: llvm-gatekeepers
+      TEAM: llvm-write  # TEST-ONLY
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Parse command

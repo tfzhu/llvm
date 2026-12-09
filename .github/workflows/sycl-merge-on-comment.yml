@@ -74,7 +74,7 @@ jobs:
       PR: ${{ github.event.issue.number }}
       COMMENTER: ${{ github.event.comment.user.login }}
       COMMENT_ID: ${{ github.event.comment.id }}
-      TEAM: llvm-write  # TEST-ONLY
+      TEAM: llvm-gatekeepers  # TEST-ONLY
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Parse command
@@ -267,7 +267,6 @@ jobs:
             msg+=$'\n\n'"Ignoring checks that are not green (\`--ignore-checks\`):"$'\n'"$IGNORED"
           fi
           gh pr comment "$PR" -R "$REPO" --body "$msg" || true
-          sleep 60  # TEST-ONLY
 
           # Re-read the base, title and body right before merging. GitHub's merge
           # API cannot pin the base branch the way --match-head-commit pins the

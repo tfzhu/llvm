@@ -86,7 +86,7 @@ jobs:
       COMMENT_ID: ${{ github.event.comment.id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       ORG: intel  # gatekeepers team lives in the intel org
-      TEAM: llvm-write  # TEST-ONLY
+      TEAM: llvm-gatekeepers  # TEST-ONLY
     steps:
       - name: Parse command
         id: cmd
@@ -383,7 +383,6 @@ jobs:
           fi
           gh pr comment "$PR" -R "$REPO" --body "$msg" || true
 
-          sleep 60  # TEST-ONLY
           # A plain push only fast-forwards: it is rejected if the base moved.
           # push.negotiate lets the server tell which commits it already has,
           # so PR commits (e.g. upstream history of a pulldown) aren't re-sent

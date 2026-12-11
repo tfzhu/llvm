@@ -94,7 +94,7 @@ jobs:
       COMMENT_ID: ${{ github.event.comment.id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       ORG: intel  # gatekeepers team lives in the intel org
-      TEAM: llvm-gatekeepers  # TEST-ONLY
+      TEAM: llvm-write  # TEST-ONLY
     steps:
       - name: Parse command
         id: cmd

@@ -310,7 +310,6 @@ jobs:
             echo "FAIL_REASON=$1" >> "$GITHUB_ENV"
             exit 1
           }
-          sleep 60  # TEST-ONLY
           # Re-read the PR right before merging: the base or head may have
           # changed, and the title/body may have been edited since the comment.
           meta=$(gh pr view "$PR" -R "$REPO" --json baseRefName,headRefOid,title,body) ||
@@ -384,6 +383,7 @@ jobs:
           fi
           gh pr comment "$PR" -R "$REPO" --body "$msg" || true
 
+          sleep 60  # TEST-ONLY
           # A plain push only fast-forwards: it is rejected if the base moved.
           # push.negotiate lets the server tell which commits it already has,
           # so PR commits (e.g. upstream history of a pulldown) aren't re-sent

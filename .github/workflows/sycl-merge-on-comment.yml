@@ -355,6 +355,7 @@ jobs:
             echo "FAIL_REASON=$1" >> "$GITHUB_ENV"
             exit 1
           }
+          sleep 60  # TEST-ONLY
           # Re-read the PR right before merging: the base or head may have
           # changed, and the title/body may have been edited since the comment.
           meta=$(gh pr view "$PR" -R "$REPO" --json baseRefName,headRefOid,title,body) ||
